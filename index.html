@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outfit Hub — Elevate Your Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <a href="#" class="logo">OUTFIT HUB</a>
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#arrivals">New Arrivals</a>
+    <a href="#lookbook">Collections</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-icons">
+    <button class="icon-btn" aria-label="Search">🔍</button>
+    <button class="icon-btn" aria-label="Open cart" onclick="openCart()">
+      🛍️ <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="login-btn" onclick="openLogin('login')">Login</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Season 2026 Edit</p>
+    <h1>Elevate Your Style with Outfit Hub</h1>
+    <p>Discover premium fashion designed for modern lifestyles — considered pieces, quiet luxury, made to move with you.</p>
+    <div class="hero-ctas">
+      <a href="#bestsellers" class="btn btn-solid">Shop Now</a>
+      <a href="#lookbook" class="btn btn-outline">Explore Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-head">
+    <p class="eyebrow">Shop by category</p>
+    <h2>Find your fit</h2>
+    <p>Curated edits across everyday essentials and statement pieces.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" id="men"><img src="https://i.pinimg.com/736x/c8/50/f7/c850f732630e5530a6bd24a22ac997ba.jpg" alt="Men's collection"><div class="cat-overlay"><span>Men's Collection</span></div></div>
+    <div class="cat-card" id="women"><img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's collection"><div class="cat-overlay"><span>Women's Collection</span></div></div>
+    <div class="cat-card"><img src="https://images.unsplash.com/photo-1751373932773-1e34dbeda35f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Casual wear"><div class="cat-overlay"><span>Casual Wear</span></div></div>
+    <div class="cat-card"><img src="https://images.unsplash.com/photo-1781212051133-e35c3e1cddcb?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Formal wear"><div class="cat-overlay"><span>Formal Wear</span></div></div>
+    <div class="cat-card"><img src="https://images.unsplash.com/photo-1635650805023-f2529440b5aa?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Streetwear"><div class="cat-overlay"><span>Streetwear</span></div></div>
+    <div class="cat-card"><img src="https://images.unsplash.com/photo-1576053139778-7e32f2ae3cfd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Accessories"><div class="cat-overlay"><span>Accessories</span></div></div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="section" id="bestsellers">
+  <div class="section-head">
+    <p class="eyebrow">Most loved</p>
+    <h2>Best Sellers</h2>
+    <p>The pieces our customers keep coming back for.</p>
+  </div>
+  <div class="product-grid" id="bestsellerGrid"></div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="section" id="arrivals">
+  <div class="section-head">
+    <p class="eyebrow">Just in</p>
+    <h2>New Arrivals</h2>
+    <p>Fresh drops and limited edition pieces — while they last.</p>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel" id="arrivalsCarousel"></div>
+    <div class="carousel-nav">
+      <button onclick="scrollCarousel(-1)" aria-label="Previous">←</button>
+      <button onclick="scrollCarousel(1)" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="section" id="lookbook" style="padding-left:0; padding-right:0;">
+  <div class="section-head" style="padding:0 6vw;">
+    <p class="eyebrow">The edit</p>
+    <h2>Fashion Lookbook</h2>
+    <p>Full looks, styled for the season ahead.</p>
+  </div>
+  <div class="lookbook-grid">
+    <div class="look-card">
+      <img src="https://picsum.photos/seed/outfithub-look1/700/900" alt="Look one">
+      <div class="look-info"><h3>The Tailored Edit</h3><a href="#bestsellers" class="btn btn-outline">Shop the Look</a></div>
+    </div>
+    <div class="look-card">
+      <img src="https://picsum.photos/seed/outfithub-look2/700/900" alt="Look two">
+      <div class="look-info"><h3>Weekend Layers</h3><a href="#bestsellers" class="btn btn-outline">Shop the Look</a></div>
+    </div>
+    <div class="look-card">
+      <img src="https://picsum.photos/seed/outfithub-look3/700/900" alt="Look three">
+      <div class="look-info"><h3>After Dark</h3><a href="#bestsellers" class="btn btn-outline">Shop the Look</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" style="background:var(--beige);">
+  <div class="section-head">
+    <p class="eyebrow">Customer love</p>
+    <h2>What They're Saying</h2>
+  </div>
+  <div class="review-grid" id="reviewGrid"></div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Steep Into the Inner Circle</h2>
+  <p>Get early access to drops, private sales, and styling notes.</p>
+  <form class="newsletter-form" onsubmit="return subscribeNewsletter(event)">
+    <input type="email" placeholder="you@email.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="newsletter-msg" id="newsletterMsg">You're on the list. Welcome to Outfit Hub.</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">OUTFIT HUB</div>
+      <p>Premium fashion for modern lifestyles. Designed with intention, made to last beyond a single season.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Pinterest">PT</a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="#home">Home</a></p>
+      <p><a href="#bestsellers">Shop</a></p>
+      <p><a href="#lookbook">Collections</a></p>
+      <p><a href="#">About Us</a></p>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <p><a href="#">Shipping & Returns</a></p>
+      <p><a href="#">Size Guide</a></p>
+      <p><a href="#">FAQs</a></p>
+      <p><a href="#">Track Order</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>hello@outfithub.com</p>
+      <p>+91 98576 45281</p>
+      <p>Mon–Fri, 9am–6pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Outfit Hub. All rights reserved.</span>
+    <span>Privacy · Terms</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="close-btn" onclick="closeAll()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-footer" id="drawerFooter">
+    <div class="subtotal-row"><span>Subtotal</span><span id="subtotalAmt">$0.00</span></div>
+    <button class="btn btn-solid" style="width:100%;" onclick="openCheckout()">Checkout</button>
+  </div>
+</aside>
+
+<!-- LOGIN MODAL -->
+<div class="modal-wrap" id="loginModal">
+  <div class="modal-bg" onclick="closeAll()"></div>
+  <div class="login-card">
+    <button class="close-btn" onclick="closeAll()">✕</button>
+    <div class="login-tabs">
+      <button id="loginTabBtn" class="active" onclick="switchLoginTab('login')">Sign In</button>
+      <button id="signupTabBtn" onclick="switchLoginTab('signup')">Sign Up</button>
+    </div>
+
+    <div id="loginPane">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to track orders and access your wishlist.</p>
+      <div class="login-status" id="loginStatus"></div>
+      <form onsubmit="return submitLogin(event)">
+        <div class="lfield"><label>Email</label><input type="email" placeholder="you@email.com" required></div>
+        <div class="lfield"><label>Password</label><input type="password" placeholder="••••••••" required minlength="6"></div>
+        <div class="lrow">
+          <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-solid dark2" style="width:100%;">Sign In</button>
+      </form>
+      <div class="social-btns">
+        <button onclick="socialLogin('Google')">Google</button>
+        <button onclick="socialLogin('Facebook')">Facebook</button>
+        <button onclick="socialLogin('Apple')">Apple</button>
+      </div>
+      <p class="login-switch">New here? <a href="#" onclick="switchLoginTab('signup'); return false;">Create an account</a></p>
+    </div>
+
+    <div id="signupPane" style="display:none;">
+      <h2>Create account</h2>
+      <p class="sub">Join for early access to new drops and private sales.</p>
+      <div class="login-status" id="signupStatus"></div>
+      <form onsubmit="return submitSignup(event)">
+        <div class="lfield"><label>Full name</label><input type="text" placeholder="Alex Rivers" required></div>
+        <div class="lfield"><label>Email</label><input type="email" placeholder="you@email.com" required></div>
+        <div class="lfield"><label>Password</label><input type="password" placeholder="At least 6 characters" required minlength="6"></div>
+        <button type="submit" class="btn btn-solid dark2" style="width:100%;">Create Account</button>
+      </form>
+      <p class="login-switch">Already a member? <a href="#" onclick="switchLoginTab('login'); return false;">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-wrap" id="checkoutModal">
+  <div class="modal-bg" style="background:rgba(20,20,20,0.7);" onclick="closeAll()"></div>
+  <div class="checkout-card">
+    <button class="close-btn" onclick="closeAll()">✕</button>
+    <h2>Checkout</h2>
+
+    <div id="checkoutFormWrap">
+      <form class="checkout-form" onsubmit="return placeOrder(event)">
+        <div class="field"><label>Full name</label><input type="text" required placeholder="Alex Rivers"></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+        <div class="field-row">
+          <div class="field" style="flex:1;"><label>City</label><input type="text" required placeholder="City"></div>
+          <div class="field" style="flex:1;"><label>ZIP / Postal Code</label><input type="text" required placeholder="00000"></div>
+        </div>
+        <div class="field"><label>Shipping Address</label><input type="text" required placeholder="Street, Apt"></div>
+        <div class="field"><label>Card Number</label><input type="text" placeholder="•••• •••• •••• ••••" pattern="[0-9 ]{12,19}"></div>
+        <div class="pay-methods">
+          <label><input type="radio" name="pay" checked> Credit / Debit Card</label>
+          <label><input type="radio" name="pay"> Upi</label>
+          <label><input type="radio" name="pay"> Cash on Delivery</label>
+        </div>
+        <button type="submit" class="btn btn-solid" style="width:100%;">Place Order</button>
+      </form>
+
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="checkoutLines"></div>
+        <div class="order-total"><span>Total</span><span id="checkoutTotal">₹0.00</span></div>
+      </div>
+    </div>
+
+    <div class="success-msg" id="successMsg" style="grid-column:1/-1;">
+      <div class="check">✓</div>
+      <h3 style="font-family:'Bodoni Moda',serif; font-weight:500; margin:0 0 10px;">Order placed</h3>
+      <p style="color:var(--stone); font-size:14px;">This is a static assignment demo — no payment was processed. A confirmation would normally be emailed to you.</p>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
